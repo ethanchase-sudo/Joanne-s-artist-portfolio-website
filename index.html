@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joanne Rasser — Original Art & Wearable Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6F0E6; --paper:#FBF7F0; --ivory:#EFE6D8;
+  --terra:#B9603F; --terra-d:#9C4D31; --rose:#D49C90; --blush:#EFD3C8;
+  --sage:#93A387; --sage-d:#56664F; --char:#2B2825; --ink:#3B3732; --muted:#7A7168;
+  --line:rgba(43,40,37,.14);
+  --serif:'Instrument Serif', Georgia, serif;
+  --sans:'Figtree', system-ui, sans-serif;
+  --r:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em;color:var(--char);text-wrap:balance}
+h2{font-size:clamp(40px,5.4vw,72px)}
+h2 em,h1 em{color:var(--terra)}
+p{text-wrap:pretty}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--terra);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.lede{font-size:19px;color:var(--muted);max-width:52ch}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:500;font-size:15.5px;text-decoration:none;transition:transform .25s, background .25s, color .25s, box-shadow .25s;white-space:nowrap}
+.btn-primary{background:var(--char);color:var(--paper)}
+.btn-primary:hover{background:var(--terra);transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(185,96,63,.6)}
+.btn-ghost{border:1px solid var(--char);color:var(--char)}
+.btn-ghost:hover{background:var(--char);color:var(--paper)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-light{background:var(--paper);color:var(--char)}
+.btn-light:hover{background:var(--blush)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,240,230,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{font-family:var(--serif);font-size:30px;text-decoration:none;color:var(--char);line-height:1;white-space:nowrap}
+.logo i{color:var(--terra)}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{text-decoration:none;font-size:15px;color:var(--ink);position:relative;padding:4px 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;background:var(--terra);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{padding:11px 20px;font-size:14.5px}
+.burger{display:none;width:44px;height:44px;align-items:center;justify-content:center}
+.burger span{display:block;width:22px;height:1.5px;background:var(--char);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:var(--char);transition:transform .3s}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+.mobile-menu{display:none}
+
+/* hero */
+.hero{position:relative;padding:64px 0 96px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(52px,7.4vw,108px);margin:22px 0 26px}
+.hero h1 em{font-style:italic}
+.hero .lede{margin-bottom:36px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:34px;margin-top:52px;padding-top:26px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.hero-meta b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;color:var(--char);line-height:1.1}
+.collage{position:relative;aspect-ratio:1/1.02;width:100%}
+.collage .piece{position:absolute;box-shadow:0 30px 50px -28px rgba(43,40,37,.45);background:var(--paper);padding:10px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.collage .piece img{width:100%;height:100%;object-fit:cover}
+.collage .p1{width:52%;aspect-ratio:4/5;left:4%;top:6%;transform:rotate(-4deg)}
+.collage .p2{width:46%;aspect-ratio:4/5;right:2%;top:0;transform:rotate(3deg)}
+.collage .p3{width:40%;aspect-ratio:4/5;left:32%;bottom:0;transform:rotate(-1deg);z-index:2}
+.collage .photo{position:absolute;width:30%;aspect-ratio:1;right:4%;bottom:8%;border-radius:50%;overflow:hidden;z-index:3;border:8px solid var(--paper);box-shadow:0 20px 40px -20px rgba(43,40,37,.5)}
+.collage .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.collage:hover .p1{transform:rotate(-6deg) translate(-8px,-6px)}
+.collage:hover .p2{transform:rotate(5deg) translate(8px,-8px)}
+.collage:hover .p3{transform:rotate(1deg) translateY(6px)}
+.sticker{position:absolute;left:-2%;bottom:14%;z-index:4;width:116px;height:116px;border-radius:50%;background:var(--terra);color:var(--paper);display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:19px;line-height:1.05;transform:rotate(-12deg);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-8deg) translateY(-6px)}}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;z-index:-1}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--paper)}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:scroll 40s linear infinite}
+.marquee span{font-family:var(--serif);font-size:30px;font-style:italic;color:var(--char);white-space:nowrap;display:flex;align-items:center;gap:48px}
+.marquee span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--rose)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+section{position:relative}
+.sec{padding:120px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:52px;flex-wrap:wrap}
+.sec-head h2{margin-top:16px}
+.sec-head .lede{max-width:40ch}
+
+/* gallery */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.chip{padding:9px 18px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;transition:all .25s}
+.chip:hover{border-color:var(--char)}
+.chip.on{background:var(--char);color:var(--paper);border-color:var(--char)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 32px}
+.card{text-align:left;display:block;width:100%}
+.card .frame{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ivory);border-radius:var(--r)}
+.card .frame img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.card:hover .frame img{transform:scale(1.045)}
+.card .view{position:absolute;inset:auto 16px 16px auto;background:var(--paper);color:var(--char);padding:9px 15px;border-radius:999px;font-size:13.5px;font-weight:500;opacity:0;transform:translateY(8px);transition:all .35s}
+.card:hover .view,.card:focus-visible .view{opacity:1;transform:none}
+.card-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px}
+.card h3{font-size:27px}
+.card .cat{font-size:13px;color:var(--muted);white-space:nowrap}
+.card p{font-size:15px;color:var(--muted);margin-top:4px}
+.card.hide{display:none}
+.center{text-align:center;margin-top:60px}
+
+/* new releases */
+.releases{background:var(--blush);overflow:hidden}
+.rel-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.rel-badge{display:inline-flex;gap:10px;align-items:center;background:var(--paper);border-radius:999px;padding:7px 15px 7px 9px;font-size:13.5px;font-weight:500}
+.rel-badge i{width:9px;height:9px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px rgba(185,96,63,.2);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(185,96,63,0)}}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--char);font-size:20px;transition:all .25s}
+.arrows button:hover{background:var(--char);color:var(--paper)}
+.rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc((100vw - 1240px)/2)) 20px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rel-card{flex:0 0 clamp(260px,26vw,340px);scroll-snap-align:start;text-align:left}
+.rel-card .frame{aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);position:relative;background:var(--paper)}
+.rel-card .frame img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.rel-card:hover .frame img{transform:scale(1.05)}
+.tag{position:absolute;top:14px;left:14px;background:var(--paper);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.tag.new{background:var(--terra);color:var(--paper)}
+.rel-card h3{font-size:26px;margin-top:16px}
+.rel-card p{font-size:14.5px;color:var(--ink);opacity:.75}
+
+/* wearable */
+.wear{background:var(--char);color:#E9E1D5}
+.wear h2,.wear h3{color:var(--paper)}
+.wear h2 em{color:var(--rose)}
+.wear .eyebrow{color:var(--rose)}
+.wear .lede{color:#B8AEA2}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.product{background:#36322E;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s, background .4s}
+.product:hover{transform:translateY(-6px);background:#3D3934}
+.stage{aspect-ratio:1/1.05;display:grid;place-items:center;position:relative;overflow:hidden}
+.product .info{padding:22px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.product h3{font-size:26px}
+.product p{font-size:14.5px;color:#B8AEA2;flex:1}
+.shop-link{margin-top:14px;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:14px;text-decoration:none;transition:all .25s}
+.shop-link:hover{background:var(--paper);color:var(--char)}
+.shop-link small{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);font-weight:600}
+.shop-link:hover small{color:var(--terra)}
+.wear-note{display:flex;gap:40px;justify-content:space-between;align-items:center;margin-top:56px;padding-top:32px;border-top:1px solid rgba(255,255,255,.12);flex-wrap:wrap}
+.wear-note p{max-width:60ch;color:#B8AEA2;font-size:15.5px}
+
+/* mockups (pure CSS, filled with artwork) */
+.mk-tee{width:72%;aspect-ratio:1/1.05;background:#EDE5D8;clip-path:polygon(32% 0,40% 4%,60% 4%,68% 0,100% 16%,90% 38%,80% 33%,80% 100%,20% 100%,20% 33%,10% 38%,0 16%);position:relative}
+.mk-tee::after{content:"";position:absolute;left:36%;width:28%;top:0;height:8%;background:rgba(0,0,0,.08);border-radius:0 0 50% 50%}
+.mk-tee .print{position:absolute;left:33%;top:22%;width:34%;aspect-ratio:4/5;background-size:cover}
+.mk-scarf{width:60%;aspect-ratio:1;transform:rotate(45deg);background:var(--paper);padding:6%;box-shadow:0 30px 40px -20px rgba(0,0,0,.6)}
+.mk-scarf div{width:100%;height:100%;background-size:cover;background-position:center;outline:3px solid rgba(255,255,255,.5);outline-offset:-10px}
+.mk-scarf::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.12) 70%,transparent)}
+.mk-tote{width:58%;aspect-ratio:1/1.12;background:#E7DCC8;position:relative;margin-top:22%;box-shadow:0 30px 40px -24px rgba(0,0,0,.6)}
+.mk-tote::before{content:"";position:absolute;left:24%;width:52%;height:46%;bottom:100%;border:7px solid #D8CBB3;border-bottom:0;border-radius:50% 50% 0 0/80% 80% 0 0}
+.mk-tote .print{position:absolute;inset:16% 16% 18%;background-size:cover;background-position:center}
+.mk-frame{width:60%;aspect-ratio:4/5;background:#1F1C19;padding:4%;box-shadow:0 30px 40px -20px rgba(0,0,0,.7)}
+.mk-frame div{width:100%;height:100%;background:var(--paper);padding:12%}
+.mk-frame span{display:block;width:100%;height:100%;background-size:cover;background-position:center}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:88px;align-items:center}
+.about-img{position:relative}
+.about-img .main{aspect-ratio:4/5;object-fit:cover;width:100%;border-radius:var(--r)}
+.about-img .inset{position:absolute;width:44%;aspect-ratio:4/5;right:-10%;bottom:-8%;border:10px solid var(--cream);object-fit:cover;border-radius:var(--r)}
+.about h2{margin:16px 0 28px}
+.about .quote{font-family:var(--serif);font-size:clamp(26px,2.6vw,34px);line-height:1.25;color:var(--char);font-style:italic;margin-bottom:28px;text-wrap:pretty}
+.about p.body{color:var(--muted);margin-bottom:18px;max-width:56ch}
+.sig{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--terra);margin-top:22px;line-height:1}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.values b{font-family:var(--serif);font-weight:400;font-size:24px;display:block;color:var(--char)}
+.values span{font-size:14.5px;color:var(--muted)}
+
+/* showcase */
+.show{background:var(--paper);border-block:1px solid var(--line)}
+.show-grid{display:grid;grid-template-columns:380px 1fr;gap:56px;align-items:stretch}
+.tabs{display:flex;flex-direction:column;gap:4px;margin:32px 0}
+.tab{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;text-align:left;padding:18px 20px;border-radius:8px;transition:background .3s}
+.tab .n{font-family:var(--serif);font-size:24px;color:var(--muted);grid-row:span 2}
+.tab b{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--char);line-height:1.1}
+.tab span{font-size:14.5px;color:var(--muted)}
+.tab:hover{background:var(--cream)}
+.tab.on{background:var(--cream)}
+.tab.on .n{color:var(--terra)}
+.picker-label{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:12px}
+.picker{display:flex;gap:10px;flex-wrap:wrap}
+.picker button{width:52px;height:64px;border-radius:4px;overflow:hidden;outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s, transform .2s}
+.picker button:hover{transform:translateY(-3px)}
+.picker button.on{outline-color:var(--terra)}
+.picker img{width:100%;height:100%;object-fit:cover}
+.viewer{border-radius:10px;min-height:560px;position:relative;overflow:hidden;background:var(--ivory)}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:5%;opacity:0;transform:scale(.98);transition:opacity .6s, transform .6s;pointer-events:none}
+.scene.on{opacity:1;transform:none;pointer-events:auto}
+.scene-cap{position:absolute;left:24px;bottom:22px;font-size:13.5px;color:var(--muted);background:rgba(251,247,240,.85);padding:7px 14px;border-radius:999px}
+/* digital scene */
+.sc-digital{background:linear-gradient(180deg,#E8DCCB,#DCCDB8)}
+.device-desk{width:52%;aspect-ratio:16/10.5;background:#1F1C19;border-radius:14px;padding:2.2%;box-shadow:0 30px 50px -24px rgba(0,0,0,.5);position:relative}
+.device-desk .scr{width:100%;height:100%;border-radius:6px;background-size:cover;background-position:center}
+.device-desk::after{content:"";position:absolute;left:38%;right:38%;top:100%;height:24%;background:linear-gradient(#cfc2ad,#bfb19a);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.device-phone{width:19%;aspect-ratio:9/19;background:#1F1C19;border-radius:28px;padding:1%;box-shadow:0 30px 50px -24px rgba(0,0,0,.5)}
+.device-phone .scr{width:100%;height:100%;border-radius:22px;background-size:cover;background-position:center;position:relative}
+.device-phone .scr::before{content:"";position:absolute;left:36%;right:36%;top:3%;height:3.5%;background:#1F1C19;border-radius:99px}
+/* printable scene */
+.sc-print{background:#E9E0D1}
+.sc-print::before{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:#CDBBA2}
+.wall-frame{position:relative;background:#2B2825;padding:1.4%;box-shadow:0 26px 30px -18px rgba(0,0,0,.45);margin-bottom:10%}
+.wall-frame div{background:var(--paper);padding:14%;height:100%}
+.wall-frame span{display:block;width:100%;height:100%;background-size:cover;background-position:center}
+.wf-big{width:30%;aspect-ratio:4/5}
+.wf-sm{width:17%;aspect-ratio:4/5;align-self:center;margin-top:-6%}
+.shelf{position:absolute;left:10%;right:10%;bottom:22%;height:10px;background:#B9A688}
+/* wear scene */
+.sc-wear{background:linear-gradient(180deg,#D9DFD1,#C6CFBC)}
+.sc-wear .mk-scarf{width:30%}
+.sc-wear .mk-tote{width:28%;margin-top:9%}
+
+/* newsletter */
+.news{padding:0 0 120px}
+.news-box{background:var(--sage-d);color:var(--paper);border-radius:14px;padding:72px clamp(28px,6vw,80px);display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;position:relative;overflow:hidden}
+.news-box h2{color:var(--paper);font-size:clamp(38px,4.6vw,60px)}
+.news-box h2 em{color:var(--blush)}
+.news-box p{color:#D7DDCF;margin-top:16px;max-width:44ch}
+.news-art{position:absolute;right:-60px;top:-60px;width:220px;opacity:.14;transform:rotate(14deg);pointer-events:none}
+.form{display:flex;flex-direction:column;gap:12px;position:relative}
+.field{display:flex;background:var(--paper);border-radius:999px;padding:6px;gap:6px}
+.field input{flex:1;border:0;background:transparent;padding:0 18px;font:inherit;font-size:16px;color:var(--char);min-width:0;outline:none}
+.form label.chk{display:flex;gap:10px;font-size:14px;color:#D7DDCF;align-items:center}
+.form label.chk input{accent-color:var(--terra);width:16px;height:16px}
+.form .ok{display:none;font-family:var(--serif);font-size:28px;color:var(--paper)}
+.form.sent .ok{display:block}
+.form.sent .field,.form.sent .chk{display:none}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px}
+.contact-list{margin-top:36px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.contact-list a{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px;transition:padding .3s, color .3s}
+.contact-list a span:first-child{color:var(--muted);font-size:14px}
+.contact-list a:hover{padding-left:10px;color:var(--terra)}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cform .full{grid-column:1/-1}
+.cform label{display:flex;flex-direction:column;gap:8px;font-size:13.5px;font-weight:500;color:var(--ink)}
+.cform input,.cform select,.cform textarea{font:inherit;font-size:16px;padding:15px 16px;border:1px solid var(--line);background:var(--paper);border-radius:6px;color:var(--char);transition:border-color .2s}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--terra)}
+.cform textarea{min-height:140px;resize:vertical}
+.cform .sent-msg{display:none;font-family:var(--serif);font-size:28px;color:var(--terra)}
+.cform.sent .sent-msg{display:block}
+
+/* footer */
+footer{background:var(--char);color:#B8AEA2;padding:80px 0 36px}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .logo{color:var(--paper);font-size:44px}
+footer .logo i{color:var(--rose)}
+footer h4{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);font-weight:600;margin-bottom:16px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15px}
+footer ul a{text-decoration:none;transition:color .2s}
+footer ul a:hover{color:var(--rose)}
+.foot-bot{display:flex;justify-content:space-between;padding-top:28px;font-size:13.5px;flex-wrap:wrap;gap:12px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(31,28,25,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb-box{background:var(--cream);border-radius:10px;max-width:1040px;width:100%;max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:1.05fr 1fr;transform:translateY(20px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.lb.open .lb-box{transform:none}
+.lb-img{background:var(--ivory);padding:36px;display:grid;place-items:center}
+.lb-img img{box-shadow:0 24px 40px -24px rgba(0,0,0,.5);aspect-ratio:4/5;object-fit:cover;width:100%}
+.lb-info{padding:48px 44px;display:flex;flex-direction:column;gap:14px;position:relative}
+.lb-info h3{font-size:48px}
+.lb-info .meta{font-size:14px;color:var(--muted)}
+.lb-info .desc{color:var(--ink)}
+.formats{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.formats a{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:15px;transition:all .25s;background:var(--paper)}
+.formats a:hover{border-color:var(--terra);color:var(--terra)}
+.formats small{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1;display:grid;place-items:center;transition:background .2s}
+.lb-close:hover{background:var(--ivory)}
+.lb-nav{display:flex;gap:10px;margin-top:auto;padding-top:20px}
+.lb-nav button{flex:1;padding:12px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.lb-nav button:hover{border-color:var(--char)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marquee-track,.sticker{animation:none}html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+
+/* responsive */
+@media (max-width:1080px){
+  .nav-links{gap:20px}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .show-grid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:920px){
+  .nav-links,.nav .btn-nav{display:none}
+  .burger{display:flex}
+  .mobile-menu{display:block;position:fixed;inset:76px 0 0;background:var(--cream);z-index:49;padding:32px 24px;transform:translateY(-8px);opacity:0;pointer-events:none;transition:all .3s}
+  .mobile-menu.open{opacity:1;transform:none;pointer-events:auto}
+  .mobile-menu a{display:block;font-family:var(--serif);font-size:40px;text-decoration:none;color:var(--char);padding:8px 0;border-bottom:1px solid var(--line)}
+  .mobile-menu .btn{margin-top:28px;font-family:var(--sans);font-size:16px;border:0;color:var(--paper);display:inline-flex}
+  .nav.menu-open .burger span{background:transparent}
+  .nav.menu-open .burger span::before{transform:translateY(7px) rotate(45deg)}
+  .nav.menu-open .burger span::after{transform:translateY(-7px) rotate(-45deg)}
+  .hero-grid,.about-grid,.contact-grid,.news-box{grid-template-columns:1fr}
+  .hero{padding-top:40px}
+  .collage{max-width:560px;margin:0 auto}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:36px 20px}
+  .about-grid{gap:72px}
+  .about-img{max-width:480px}
+  .lb-box{grid-template-columns:1fr}
+  .lb-info{padding:32px 28px}
+  .viewer{min-height:440px}
+  .sec{padding:88px 0}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .gallery{grid-template-columns:1fr}
+  .products{grid-template-columns:1fr}
+  .hero-meta{gap:22px;flex-wrap:wrap}
+  .sticker{width:92px;height:92px;font-size:16px}
+  .values{grid-template-columns:1fr}
+  .cform{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  .viewer{min-height:360px}
+  .about-img .inset{right:-4%}
+  .field{flex-direction:column;border-radius:16px}
+  .field input{padding:14px 16px}
+  .field .btn{justify-content:center}
+  .arrows{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="logo">Joanne <i>Rasser</i></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#artwork">My Artwork</a></li>
+      <li><a href="#wearable">Wearable Art</a></li>
+      <li><a href="#new">New Releases</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#artwork" class="btn btn-primary btn-nav">Explore Artwork <span class="arr">→</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <a href="#home">Home</a><a href="#artwork">My Artwork</a><a href="#wearable">Wearable Art</a><a href="#new">New Releases</a><a href="#about">About</a><a href="#contact">Contact</a>
+  <a href="#artwork" class="btn btn-primary">Explore Artwork →</a>
+</nav>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="home" data-screen-label="Hero">
+  <div class="blob" style="width:520px;height:520px;background:var(--blush);left:-180px;top:-140px"></div>
+  <div class="blob" style="width:380px;height:380px;background:#DCE2D3;right:-120px;bottom:-80px"></div>
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <span class="eyebrow">Original art · Wearable designs</span>
+      <h1 data-edit="heroTitle">Art that finds its way into <em>everyday life.</em></h1>
+      <p class="lede" data-edit="heroIntro">I paint quiet gardens, warm horizons and loose, joyful shapes — then carry them off the canvas and onto the things you wear, gift and live with.</p>
+      <div class="hero-ctas">
+        <a href="#artwork" class="btn btn-primary">Explore My Art <span class="arr">→</span></a>
+        <a href="#new" class="btn btn-ghost">Discover What's New</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>Originals</b>painted by hand</div>
+        <div><b>Wearables</b>scarves, totes & tees</div>
+        <div><b>Prints</b>for every wall</div>
+      </div>
+    </div>
+    <div class="collage rv" id="collage">
+      <div class="piece p1"><img data-art="0" alt=""></div>
+      <div class="piece p2"><img data-art="3" alt=""></div>
+      <div class="piece p3"><img data-art="6" alt=""></div>
+      <div class="photo"><img src="assets/artist-portrait.jpg" alt="Joanne painting at her easel"></div>
+      <div class="sticker">Made<br>by hand</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- ============ FEATURED ARTWORK ============ -->
+<section class="sec" id="artwork" data-screen-label="Featured Artwork">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">Featured artwork</span>
+        <h2>A gallery of <em>colour, calm</em> & curiosity</h2>
+      </div>
+      <p class="lede">A curated selection of original paintings and designs. Tap any piece to see the story behind it and where it lives beyond the canvas.</p>
+    </div>
+    <div class="chips rv" id="chips"></div>
+    <div class="gallery" id="gallery"></div>
+    <div class="center"><button class="btn btn-ghost" id="viewAll">View All Artwork <span class="arr">→</span></button></div>
+  </div>
+</section>
+
+<!-- ============ NEW RELEASES ============ -->
+<section class="sec releases" id="new" data-screen-label="New Releases">
+  <div class="wrap rel-top rv">
+    <div>
+      <span class="rel-badge"><i></i><span id="relSeason"></span></span>
+      <h2 style="margin-top:20px">Fresh from <em>the studio</em></h2>
+      <p class="lede" style="color:var(--ink);opacity:.75;margin-top:14px">New pieces arrive with every season. Here's what just left the easel.</p>
+    </div>
+    <div class="arrows">
+      <button id="relPrev" aria-label="Previous">←</button>
+      <button id="relNext" aria-label="Next">→</button>
+    </div>
+  </div>
+  <div class="rail rv" id="rail"></div>
+</section>
+
+<!-- ============ WEARABLE ART ============ -->
+<section class="sec wear" id="wearable" data-screen-label="Wearable Art">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="eyebrow">Wearable art</span>
+        <h2>Paintings you can <em>wear, carry</em> & gift</h2>
+      </div>
+      <p class="lede">Every design begins as an original painting, then becomes a scarf, a tote, a tee or a framed print — made to order by trusted partner studios.</p>
+    </div>
+    <div class="products" id="products"></div>
+    <div class="wear-note rv">
+      <p>Orders are printed, packed and shipped by Joanne's print partners. Clicking a shop link opens their store in a new tab.</p>
+      <a href="#newsletter" class="btn btn-light">Tell me when the shop opens <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="sec about" id="about" data-screen-label="About">
+  <div class="wrap about-grid">
+    <div class="about-img rv">
+      <img class="main" src="assets/artist-window.jpg" alt="Joanne in her studio by the window">
+      <img class="inset" data-art="1" alt="">
+    </div>
+    <div class="rv">
+      <span class="eyebrow">About the artist</span>
+      <h2>Hello, I'm <em>Joanne.</em></h2>
+      <p class="quote">"I want art to leave the gallery wall and keep you company — on a Tuesday morning, on a walk, on a hard day."</p>
+      <p class="body">I've been painting for as long as I can remember — first in sketchbooks at the kitchen table, now in a small, light-filled studio full of half-finished canvases and too many brushes. My work is shaped by gardens, warm earth, Mediterranean light and the simple pleasure of colour sitting next to colour.</p>
+      <p class="body">Wearable art came naturally: friends kept asking if they could take a painting <em>with</em> them. So I began turning originals into scarves, bags and prints — so a little piece of the studio can travel with you.</p>
+      <div class="sig">Joanne</div>
+      <div class="values">
+        <div><b>Hand-painted</b><span>Every design starts on paper or canvas.</span></div>
+        <div><b>Made to order</b><span>Printed only when someone wants it.</span></div>
+        <div><b>Small batches</b><span>Collections rotate with the seasons.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREATIVE SHOWCASE ============ -->
+<section class="sec show" id="showcase" data-screen-label="Creative Showcase">
+  <div class="wrap show-grid">
+    <div class="rv">
+      <span class="eyebrow">Creative showcase</span>
+      <h2 style="margin-top:16px;font-size:clamp(40px,4.4vw,60px)">One painting, <em>many lives</em></h2>
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-scene="digital"><span class="n">01</span><b>Digital</b><span>Wallpapers & screens for your devices</span></button>
+        <button class="tab" data-scene="wear"><span class="n">02</span><b>Wearable</b><span>Silk scarves & everyday totes</span></button>
+        <button class="tab" data-scene="print"><span class="n">03</span><b>Printable</b><span>Framed prints & downloadable art</span></button>
+      </div>
+      <div class="picker-label">Try it with a painting</div>
+      <div class="picker" id="picker"></div>
+    </div>
+    <div class="viewer rv" id="viewer">
+      <div class="scene sc-digital on" data-scene="digital">
+        <div class="device-desk"><div class="scr" data-bg></div></div>
+        <div class="device-phone"><div class="scr" data-bg></div></div>
+        <span class="scene-cap">Desktop & phone wallpaper</span>
+      </div>
+      <div class="scene sc-wear" data-scene="wear">
+        <div class="mk-scarf"><div data-bg></div></div>
+        <div class="mk-tote"><div class="print" data-bg></div></div>
+        <span class="scene-cap">Silk scarf & canvas tote</span>
+      </div>
+      <div class="scene sc-print" data-scene="print">
+        <div class="shelf"></div>
+        <div class="wall-frame wf-big"><div><span data-bg></span></div></div>
+        <div class="wall-frame wf-sm"><div><span data-bg2></span></div></div>
+        <span class="scene-cap">Framed giclée print</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="sec news" id="newsletter" data-screen-label="Newsletter" style="padding-top:120px">
+  <div class="wrap">
+    <div class="news-box rv">
+      <img class="news-art" data-art="4" alt="">
+      <div>
+        <span class="eyebrow" style="color:var(--blush)">Stay connected</span>
+        <h2 style="margin-top:16px">Letters from <em>the studio</em></h2>
+        <p>New releases, behind-the-scenes sketches and first access to wearable collections. A few notes a season — never spam.</p>
+      </div>
+      <form class="form" id="newsForm">
+        <div class="field">
+          <input type="email" required placeholder="Your email address" aria-label="Email address">
+          <button class="btn btn-primary" type="submit">Subscribe <span class="arr">→</span></button>
+        </div>
+        <label class="chk"><input type="checkbox" checked> Tell me when the wearable art shop opens</label>
+        <div class="ok">Thank you — see you in your inbox. ✦</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec" id="contact" data-screen-label="Contact" style="padding-top:0">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <span class="eyebrow">Contact</span>
+      <h2 style="margin-top:16px">Let's make <em>something</em> together</h2>
+      <p class="lede" style="margin-top:20px">Commissions, collaborations, stockists or just a hello — I read every message.</p>
+      <div class="contact-list">
+        <a href="/cdn-cgi/l/email-protection#cea6aba2a2a18ea4a1afa0a0abbcafbdbdabbce0ada1a3"><span>Email</span><span><span class="__cf_email__" data-cfemail="650d0009090a250f0a040b0b001704161600174b060a08">[email&#160;protected]</span> ↗</span></a>
+        <a href="#" target="_blank" rel="noopener"><span>Instagram</span><span>@joannerasser.art ↗</span></a>
+        <a href="#" target="_blank" rel="noopener"><span>Pinterest</span><span>Joanne Rasser Studio ↗</span></a>
+      </div>
+    </div>
+    <form class="cform rv" id="contactForm">
+      <label>Name<input required autocomplete="name"></label>
+      <label>Email<input type="email" required autocomplete="email"></label>
+      <label class="full">I'm interested in
+        <select><option>A commission</option><option>Buying an original</option><option>Wearable art & prints</option><option>A collaboration</option><option>Something else</option></select>
+      </label>
+      <label class="full">Message<textarea required placeholder="Tell me a little about what you have in mind…"></textarea></label>
+      <div class="full"><button class="btn btn-primary" type="submit">Send message <span class="arr">→</span></button></div>
+      <div class="full sent-msg">Thank you! I'll be in touch within a few days.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a href="#home" class="logo">Joanne <i>Rasser</i></a>
+        <p style="margin-top:16px;max-width:30ch;font-size:15px">Original art, wearable designs and prints — made to keep you company.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#artwork">My Artwork</a></li><li><a href="#new">New Releases</a></li><li><a href="#showcase">Showcase</a></li><li><a href="#about">About</a></li></ul></div>
+      <div><h4>Shop partners</h4><ul id="footShops"></ul></div>
+      <div><h4>Say hello</h4><ul><li><a href="/cdn-cgi/l/email-protection#6f070a0303002f05000e01010a1d0e1c1c0a1d410c0002"><span class="__cf_email__" data-cfemail="29414c4545466943464847474c5b485a5a4c5b074a4644">[email&#160;protected]</span></a></li><li><a href="#">Instagram</a></li><li><a href="#">Pinterest</a></li><li><a href="#newsletter">Newsletter</a></li></ul></div>
+    </div>
+    <div class="foot-bot"><span>© <span id="yr"></span> Joanne Rasser. All artwork © the artist.</span><span>Payments & shipping handled by partner stores.</span></div>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="lb-box">
+    <div class="lb-img"><img id="lbImg" alt=""></div>
+    <div class="lb-info">
+      <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+      <span class="eyebrow" id="lbCat"></span>
+      <h3 id="lbTitle"></h3>
+      <div class="meta" id="lbMeta"></div>
+      <p class="desc" id="lbDesc"></p>
+      <div class="formats" id="lbFormats"></div>
+      <div class="lb-nav"><button id="lbPrev">← Previous</button><button id="lbNext">Next →</button></div>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* =====================================================================
+   ✏️  JOANNE'S CONTENT — edit everything below to update the website.
+   - To add a new artwork: copy one { ... } block and change the words.
+   - To use a photo of a real painting: set  image: "your-photo.jpg"
+     (otherwise a placeholder painting is generated from "style").
+   - To feature a piece in New Releases: set  isNew: true
+   - Shop links: paste your store address into  url: "https://..."
+   ===================================================================== */
+const SITE = {
+  season: "Winter 2026 Collection · Just released",
+  marquee: ["Original paintings","Wearable art","Silk scarves","Giclée prints","Seasonal collections","Made to order"],
+  shops: [
+    { name:"Print Shop",      url:"", note:"Coming soon" },
+    { name:"Wearable Art Store", url:"", note:"Coming soon" },
+    { name:"Print-on-Demand Partner", url:"", note:"Coming soon" }
+  ],
+  artworks: [
+    { title:"Terracotta Garden", category:"Paintings",  medium:"Acrylic on canvas", year:2026, style:"leaves", palette:"terra", seed:11, isNew:true,  desc:"Sun-baked leaves and soft clay tones, painted on a slow afternoon in late summer." },
+    { title:"Morning Arches",    category:"Abstract",   medium:"Gouache on paper",  year:2026, style:"arches", palette:"rose",  seed:4,  isNew:true,  desc:"Layered arches like doorways into the day — a study in warmth and quiet rhythm." },
+    { title:"Sage Hours",        category:"Botanicals", medium:"Watercolour & ink", year:2025, style:"stems",  palette:"sage",  seed:7,  isNew:false, desc:"Tall stems swaying in a cool green light. One of the first designs made into a scarf." },
+    { title:"Desert Song",       category:"Abstract",   medium:"Acrylic on panel",  year:2025, style:"horizon",palette:"terra", seed:3,  isNew:false, desc:"Rolling dunes and a low sun — warm bands of colour stacked like a melody." },
+    { title:"Loose Joy",         category:"Paintings",  medium:"Oil on canvas",     year:2026, style:"strokes",palette:"rose",  seed:21, isNew:true,  desc:"Big, unplanned brushstrokes. Painted standing up with the music loud." },
+    { title:"Garden Geometry",   category:"Patterns",   medium:"Digital design",    year:2025, style:"geo",    palette:"sage",  seed:9,  isNew:false, desc:"A repeat-ready pattern of suns, halves and petals — made for fabric." },
+    { title:"Blush Cutouts",     category:"Paintings",  medium:"Painted paper collage", year:2026, style:"leaves", palette:"rose", seed:31, isNew:true, desc:"Hand-cut shapes in dusty pinks, inspired by summer evenings in the garden." },
+    { title:"Olive Grove",       category:"Botanicals", medium:"Gouache on paper",  year:2025, style:"stems",  palette:"olive", seed:15, isNew:false, desc:"Silvery leaves and twisted branches, remembered from a trip to the coast." },
+    { title:"Clay & Sun",        category:"Abstract",   medium:"Acrylic on canvas", year:2026, style:"arches", palette:"terra", seed:18, isNew:true,  desc:"A rising sun over stacked clay forms. Warm, grounded and hopeful." },
+    { title:"Tidewater",         category:"Abstract",   medium:"Acrylic on panel",  year:2025, style:"horizon",palette:"sage",  seed:27, isNew:false, desc:"Soft greens meeting sand — the moment a wave pulls back from the shore." },
+    { title:"Petal Repeat",      category:"Patterns",   medium:"Digital design",    year:2026, style:"geo",    palette:"rose",  seed:5,  isNew:true,  desc:"A playful repeating pattern designed for silk and cotton." },
+    { title:"Wild Ochre",        category:"Paintings",  medium:"Oil on canvas",     year:2025, style:"strokes",palette:"olive", seed:44, isNew:false, desc:"Earthy ochres and greens, layered thickly with a palette knife." }
+  ],
+  products: [
+    { name:"Silk Scarves",  type:"scarf", art:2, desc:"Lightweight silk twill, printed edge to edge with an original painting.", shop:1 },
+    { name:"Canvas Totes",  type:"tote",  art:0, desc:"Sturdy everyday totes carrying a little piece of the studio.", shop:2 },
+    { name:"Art Tees",      type:"tee",   art:4, desc:"Soft organic cotton with a small framed print at heart height.", shop:2 },
+    { name:"Framed Prints", type:"frame", art:1, desc:"Archival giclée prints on cotton paper, framed and ready to hang.", shop:0 }
+  ]
+};
+/* =================== end of editable content =================== */
+
+/* ---------- generative placeholder paintings ---------- */
+const PALETTES = {
+  terra:{bg:"#F1E4D3", c:["#B9603F","#D9A06B","#E8C6A6","#8C4A33","#93A387","#2B2825"]},
+  rose: {bg:"#F5E6DE", c:["#D49C90","#B9603F","#EFD3C8","#93A387","#E3B58A","#3B3732"]},
+  sage: {bg:"#E6E8DC", c:["#93A387","#56664F","#D49C90","#C9D1BD","#B9603F","#2B2825"]},
+  olive:{bg:"#EFE7D6", c:["#7E8A5C","#C9A15B","#56664F","#D8C49A","#B9603F","#2B2825"]}
+};
+function rng(seed){let s=seed*9301+49297;return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
+function blob(ctx,x,y,r,R,n,irr){ctx.beginPath();const pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const rr=r*(1-irr+R()*irr*2);pts.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr])}
+  for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n];const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;if(i===0)ctx.moveTo(mx,my);else ctx.quadraticCurveTo(p[0],p[1],mx,my)}
+  const p=pts[0],q=pts[1];ctx.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2);ctx.closePath();ctx.fill()}
+function leaf(ctx,x,y,len,wid,ang){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(wid,-len/2,0,-len);ctx.quadraticCurveTo(-wid,-len/2,0,0);ctx.fill();ctx.restore()}
+const STYLES = {
+  leaves(ctx,w,h,R,P){const c=P.c;for(let i=0;i<5;i++){ctx.fillStyle=c[(i+2)%4];ctx.globalAlpha=.9;blob(ctx,R()*w,R()*h,w*(.18+R()*.18),R,7,.35)}
+    ctx.globalAlpha=1;for(let i=0;i<9;i++){ctx.fillStyle=c[Math.floor(R()*5)];leaf(ctx,w*(.1+R()*.8),h*(.3+R()*.75),h*(.25+R()*.3),w*(.07+R()*.08),(R()-.5)*1.4)}
+    ctx.fillStyle=c[5];for(let i=0;i<14;i++){ctx.beginPath();ctx.arc(R()*w,R()*h,2+R()*4,0,7);ctx.fill()}},
+  arches(ctx,w,h,R,P){const c=P.c;ctx.fillStyle=c[2];ctx.fillRect(0,h*.62,w,h);ctx.fillStyle=c[4];ctx.beginPath();ctx.arc(w*(.25+R()*.5),h*.24,w*.13,0,7);ctx.fill();
+    const cx=w*(.38+R()*.24),base=h*.92;const cols=[c[0],c[2],c[1],P.bg,c[0],c[3]];for(let i=0;i<6;i++){const r=w*(.42-i*.065);ctx.fillStyle=cols[i];ctx.beginPath();ctx.moveTo(cx-r,base);ctx.lineTo(cx-r,base-h*.22);ctx.arc(cx,base-h*.22,r,Math.PI,0);ctx.lineTo(cx+r,base);ctx.fill()}
+    ctx.fillStyle=c[5];ctx.fillRect(0,base,w,h)},
+  stems(ctx,w,h,R,P){const c=P.c;ctx.fillStyle=c[3];blob(ctx,w*.5,h*.45,w*.38,R,8,.2);for(let s=0;s<6;s++){const x=w*(.15+s*.14+R()*.05);const top=h*(.12+R()*.3);ctx.strokeStyle=c[1];ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,h);ctx.bezierCurveTo(x+(R()-.5)*60,h*.7,x+(R()-.5)*60,h*.4,x,top);ctx.stroke();
+    for(let l=0;l<7;l++){const t=top+(h-top)*l/8;ctx.fillStyle=l%3?c[0]:c[1];leaf(ctx,x,t,w*.11,w*.035,(l%2?1:-1)*(.7+R()*.4))}
+    if(R()>.4){ctx.fillStyle=c[2];ctx.beginPath();ctx.arc(x,top,w*.035,0,7);ctx.fill()}}},
+  horizon(ctx,w,h,R,P){const c=P.c;ctx.fillStyle=c[2];ctx.beginPath();ctx.arc(w*(.3+R()*.4),h*.3,w*.16,0,7);ctx.fill();const cols=[c[1],c[0],c[3],c[4],c[5]];
+    for(let i=0;i<5;i++){const y0=h*(.42+i*.12);ctx.fillStyle=cols[i];ctx.beginPath();ctx.moveTo(0,h);ctx.lineTo(0,y0);const a=R()*40+20,f=R()*2+1,ph=R()*6;for(let x=0;x<=w;x+=8)ctx.lineTo(x,y0+Math.sin(x/w*Math.PI*f+ph)*a);ctx.lineTo(w,h);ctx.fill()}},
+  strokes(ctx,w,h,R,P){const c=P.c;ctx.lineCap="round";for(let i=0;i<26;i++){ctx.strokeStyle=c[Math.floor(R()*6)];ctx.globalAlpha=.55+R()*.4;ctx.lineWidth=12+R()*46;ctx.beginPath();const x=R()*w,y=R()*h,a=R()*Math.PI,l=60+R()*220;ctx.moveTo(x,y);ctx.quadraticCurveTo(x+Math.cos(a+.6)*l*.6,y+Math.sin(a+.6)*l*.6,x+Math.cos(a)*l,y+Math.sin(a)*l);ctx.stroke()}ctx.globalAlpha=1},
+  geo(ctx,w,h,R,P){const c=P.c;const n=4,cw=w/n,rh=h/5;for(let y=0;y<5;y++)for(let x=0;x<n;x++){const X=x*cw,Y=y*rh,k=Math.floor(R()*5);ctx.fillStyle=c[(x+y)%4];ctx.globalAlpha=.25;ctx.fillRect(X,Y,cw,rh);ctx.globalAlpha=1;ctx.fillStyle=c[(x*2+y)%5];ctx.beginPath();
+    if(k===0)ctx.arc(X+cw/2,Y+rh/2,cw*.34,0,7);else if(k===1){ctx.arc(X+cw/2,Y+rh,cw*.45,Math.PI,0)}else if(k===2){ctx.arc(X,Y,cw*.7,0,Math.PI/2);ctx.lineTo(X,Y)}else if(k===3){leaf(ctx,X+cw/2,Y+rh*.9,rh*.8,cw*.25,0)}else{ctx.arc(X+cw/2,Y+rh/2,cw*.18,0,7)}ctx.fill()}}
+};
+function paint(a,w=600,h=750){const cv=document.createElement("canvas");cv.width=w;cv.height=h;const ctx=cv.getContext("2d");const P=PALETTES[a.palette]||PALETTES.terra;const R=rng(a.seed);
+  ctx.fillStyle=P.bg;ctx.fillRect(0,0,w,h);(STYLES[a.style]||STYLES.leaves)(ctx,w,h,R,P);
+  const img=ctx.getImageData(0,0,w,h),d=img.data;for(let i=0;i<d.length;i+=4){const n=(Math.random()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]+=n}ctx.putImageData(img,0,0);
+  return cv.toDataURL("image/jpeg",.86)}
+const ART = SITE.artworks.map(a=>a.image||paint(a));
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const shopHref=i=>{const s=SITE.shops[i];return s&&s.url?s.url:"#newsletter"};
+const shopAttrs=i=>{const s=SITE.shops[i];return s&&s.url?'target="_blank" rel="noopener"':''};
+const shopNote=i=>{const s=SITE.shops[i];return s&&s.url?"Visit ↗":(s?s.note:"Coming soon")};
+$$("[data-art]").forEach(el=>el.src=ART[+el.dataset.art]);
+$("#yr").textContent=new Date().getFullYear();
+$("#relSeason").textContent=SITE.season;
+
+/* marquee */
+const mq=SITE.marquee.map(t=>`<span>${t}</span>`).join("");$("#marquee").innerHTML=mq+mq;
+
+/* gallery */
+const cats=["All",...new Set(SITE.artworks.map(a=>a.category))];
+let cat="All", showAll=false; const INITIAL=6;
+$("#chips").innerHTML=cats.map(c=>`<button class="chip${c==="All"?" on":""}" data-cat="${c}">${c}</button>`).join("");
+$("#gallery").innerHTML=SITE.artworks.map((a,i)=>`<button class="card rv" data-i="${i}" data-cat="${a.category}"><div class="frame"><img src="${ART[i]}" alt="${a.title}, ${a.medium}" loading="lazy"><span class="view">View piece</span></div><div class="card-meta"><h3>${a.title}</h3><span class="cat">${a.category}</span></div><p>${a.desc}</p></button>`).join("");
+function filterGallery(){let shown=0;$$("#gallery .card").forEach(c=>{const match=cat==="All"||c.dataset.cat===cat;const vis=match&&(showAll||cat!=="All"||shown<INITIAL);c.classList.toggle("hide",!vis);if(vis){shown++;c.classList.add("in")}});
+  $("#viewAll").style.display=(cat==="All"&&!showAll&&SITE.artworks.length>INITIAL)?"":"none"}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.cat;$$(".chip").forEach(x=>x.classList.toggle("on",x===b));filterGallery()});
+$("#viewAll").addEventListener("click",()=>{showAll=true;filterGallery()});
+
+/* releases */
+const newOnes=SITE.artworks.map((a,i)=>({...a,i})).filter(a=>a.isNew);
+$("#rail").innerHTML=newOnes.map((a,k)=>`<button class="rel-card" data-i="${a.i}"><div class="frame"><img src="${ART[a.i]}" alt="${a.title}" loading="lazy"><span class="tag${k<2?" new":""}">${k<2?"Just in":"New"}</span></div><h3>${a.title}</h3><p>${a.medium} · ${a.year}</p></button>`).join("");
+const rail=$("#rail");const step=()=>rail.querySelector(".rel-card").offsetWidth+28;
+$("#relNext").onclick=()=>rail.scrollBy({left:step(),behavior:"smooth"});
+$("#relPrev").onclick=()=>rail.scrollBy({left:-step(),behavior:"smooth"});
+
+/* products */
+function mockup(type,src){const u=`url(${src})`;
+  if(type==="scarf")return`<div class="mk-scarf"><div style="background-image:${u}"></div></div>`;
+  if(type==="tote")return`<div class="mk-tote"><div class="print" style="background-image:${u}"></div></div>`;
+  if(type==="tee")return`<div class="mk-tee"><div class="print" style="background-image:${u}"></div></div>`;
+  return`<div class="mk-frame"><div><span style="background-image:${u}"></span></div></div>`}
+const stageBg=["#C7B8A4","#D9C9C1","#BCC5B2","#CDBFA8"];
+$("#products").innerHTML=SITE.products.map((p,k)=>`<article class="product rv"><div class="stage" style="background:${stageBg[k%4]}">${mockup(p.type,ART[p.art])}</div><div class="info"><h3>${p.name}</h3><p>${p.desc}</p><a class="shop-link" href="${shopHref(p.shop)}" ${shopAttrs(p.shop)}><span>Shop on ${SITE.shops[p.shop].name}</span><small>${shopNote(p.shop)}</small></a></div></article>`).join("");
+$("#footShops").innerHTML=SITE.shops.map((s,i)=>`<li><a href="${shopHref(i)}" ${shopAttrs(i)}>${s.name}${s.url?" ↗":" · soon"}</a></li>`).join("");
+
+/* showcase */
+let pick=2;
+$("#picker").innerHTML=SITE.artworks.slice(0,8).map((a,i)=>`<button data-i="${i}" class="${i===pick?"on":""}" aria-label="${a.title}"><img src="${ART[i]}" alt=""></button>`).join("");
+function applyPick(){$$("#viewer [data-bg]").forEach(el=>el.style.backgroundImage=`url(${ART[pick]})`);$$("#viewer [data-bg2]").forEach(el=>el.style.backgroundImage=`url(${ART[(pick+3)%ART.length]})`)}
+$("#picker").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pick=+b.dataset.i;$$("#picker button").forEach(x=>x.classList.toggle("on",x===b));applyPick()});
+$("#tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(!t)return;$$(".tab").forEach(x=>x.classList.toggle("on",x===t));$$(".scene").forEach(s=>s.classList.toggle("on",s.dataset.scene===t.dataset.scene))});
+applyPick();
+
+/* lightbox */
+let cur=0;const lb=$("#lb");
+const FORMATS=[["Framed print",0],["Silk scarf",1],["Tote bag",2]];
+function openLB(i){cur=i;const a=SITE.artworks[i];$("#lbImg").src=ART[i];$("#lbImg").alt=a.title;$("#lbTitle").textContent=a.title;$("#lbCat").textContent=a.category+(a.isNew?" · New":"");$("#lbMeta").textContent=`${a.medium} · ${a.year}`;$("#lbDesc").textContent=a.desc;
+  $("#lbFormats").innerHTML=FORMATS.map(([n,s])=>`<a href="${shopHref(s)}" ${shopAttrs(s)}><span>${n}</span><small>${shopNote(s)}</small></a>`).join("");
+  lb.classList.add("open");document.body.style.overflow="hidden";$("#lbClose").focus()}
+function closeLB(){lb.classList.remove("open");document.body.style.overflow=""}
+document.addEventListener("click",e=>{const c=e.target.closest(".card,.rel-card");if(c)openLB(+c.dataset.i)});
+$("#lbClose").onclick=closeLB;lb.addEventListener("click",e=>{if(e.target===lb)closeLB()});
+$("#lbFormats").addEventListener("click",e=>{if(e.target.closest('a[href="#newsletter"]'))closeLB()});
+$("#lbPrev").onclick=()=>openLB((cur-1+ART.length)%ART.length);$("#lbNext").onclick=()=>openLB((cur+1)%ART.length);
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLB();if(e.key==="ArrowRight")$("#lbNext").click();if(e.key==="ArrowLeft")$("#lbPrev").click()});
+
+/* forms */
+$("#newsForm").addEventListener("submit",e=>{e.preventDefault();e.target.classList.add("sent")});
+$("#contactForm").addEventListener("submit",e=>{e.preventDefault();e.target.classList.add("sent");e.target.reset()});
+
+/* nav: scroll state, active link, mobile menu */
+const nav=$("#nav"),menu=$("#mobileMenu"),burger=$("#burger");
+burger.onclick=()=>{const o=menu.classList.toggle("open");nav.classList.toggle("menu-open",o);burger.setAttribute("aria-expanded",o)};
+menu.addEventListener("click",e=>{if(e.target.closest("a")){menu.classList.remove("open");nav.classList.remove("menu-open");burger.setAttribute("aria-expanded",false)}});
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>10),{passive:true});
+const ids=["home","artwork","wearable","new","about","contact"];
+const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)$$(".nav-links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+ids.forEach(id=>so.observe(document.getElementById(id)));
+
+/* reveal on scroll */
+const ro=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");ro.unobserve(en.target)}}),{threshold:.12});
+$$(".rv").forEach(el=>ro.observe(el));
+filterGallery();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
